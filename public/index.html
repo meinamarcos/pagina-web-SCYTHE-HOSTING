@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Scythe Hosting - Hosting de alto rendimiento para Minecraft y desarrollo profesional de Bots de Discord.">
+    
+    <title>Scythe Hosting | Calidad y Potencia</title>
+    
+    <link rel="icon" type="image/webp" href="logo.webp">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="config.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#ef4444', /* Rojo vibrante */
+                        brandHover: '#dc2626', /* Rojo más oscuro para hovers */
+                        darkbg: '#140505', /* Fondo negro rojizo (cálido) */
+                        cardbg: '#240a0a'  /* Tarjetas con tono vino oscuro */
+                    },
+                    animation: {
+                        'scroll': 'scroll 30s linear infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        scroll: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #140505; color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 15px 30px -5px rgba(239, 68, 68, 0.3); border-color: #ef4444; }
+        .glass-nav { background: rgba(20, 5, 5, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .pause-hover:hover { animation-play-state: paused; }
+        
+        /* Notificación Toast */
+        #toast { transition: opacity 0.3s, transform 0.3s; }
+        .toast-hidden { opacity: 0; transform: translateY(20px) translateX(-50%); pointer-events: none; }
+        .toast-visible { opacity: 1; transform: translateY(0) translateX(-50%); }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden relative">
+
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <img src="logo.webp" alt="Scythe Hosting Logo" class="h-12 w-auto object-contain drop-shadow-[0_0_8px_rgba(239,68,68,0.5)]">
+                    <span class="font-bold text-2xl tracking-wider hidden sm:block">SCYTHE <span class="text-brand">HOSTING</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#inicio" class="hover:text-brand transition px-3 py-2 font-medium">Inicio</a>
+                        <a href="#reseñas" class="hover:text-brand transition px-3 py-2 font-medium">Reseñas</a>
+                        <a href="#minecraft" class="hover:text-brand transition px-3 py-2 font-medium">Minecraft</a>
+                        <a href="#bots" class="hover:text-brand transition px-3 py-2 font-medium">Bots</a>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="https://discord.gg/tx2zQ4hpAn" target="_blank" class="text-gray-300 hover:text-red-400 text-2xl transition hover:scale-110">
+                        <i class="fa-brands fa-discord"></i>
+                    </a>
+                    <a href="https://panel.scythehosting.space/" target="_blank" class="bg-brand hover:bg-brandHover text-white px-5 py-2 rounded-lg font-bold transition shadow-[0_0_15px_rgba(239,68,68,0.4)] hover:shadow-[0_0_25px_rgba(239,68,68,0.6)]">
+                        <i class="fa-solid fa-server mr-2"></i> Panel
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="inicio" class="pt-36 pb-20 px-4 text-center relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand rounded-full blur-[150px] opacity-20 -z-10 animate-pulse-slow"></div>
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">Lleva tu Servidor al <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-orange-500 to-yellow-500">Siguiente Nivel</span></h1>
+            <p class="text-xl text-gray-400 mb-10 max-w-2xl mx-auto">Hosting de alto rendimiento para Minecraft y desarrollo profesional de Bots de Discord. Sin lag, sin caídas, poder absoluto.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#minecraft" class="bg-white text-darkbg px-8 py-3 rounded-lg font-bold hover:bg-gray-200 transition shadow-lg">Ver Planes</a>
+                <a href="https://discord.gg/tx2zQ4hpAn" target="_blank" class="bg-[#5865F2] hover:bg-[#4752C4] text-white px-8 py-3 rounded-lg font-bold transition flex items-center justify-center gap-2 shadow-lg shadow-[#5865F2]/30">
+                    <i class="fa-brands fa-discord"></i> Unirse a la Comunidad
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="reseñas" class="py-16 bg-cardbg/30 border-y border-red-900/30 overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 mb-10 text-center">
+            <span class="text-brand font-bold tracking-widest text-sm uppercase">🔥 Lo que dicen de nosotros</span>
+            <h2 class="text-3xl font-bold mt-2">Nuestros Clientes</h2>
+        </div>
+        
+        <div class="relative w-full overflow-hidden flex no-scrollbar">
+            <div class="absolute left-0 top-0 w-32 h-full bg-gradient-to-r from-darkbg to-transparent z-10 pointer-events-none"></div>
+            <div class="absolute right-0 top-0 w-32 h-full bg-gradient-to-l from-darkbg to-transparent z-10 pointer-events-none"></div>
+
+            <div id="reviews-container" class="flex animate-scroll pause-hover gap-6 w-[200%] md:w-max px-4">
+                </div>
+        </div>
+    </section>
+
+    <section id="minecraft" class="py-24">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="text-brand font-bold tracking-widest text-sm uppercase">🎮 Spigot, Paper, Velocity & Más</span>
+                <h2 class="text-4xl font-bold mt-2 mb-4">Planes de Minecraft</h2>
+                <p class="text-xl text-gray-400">Alto rendimiento a un precio asequible.</p>
+            </div>
+
+            <div class="bg-cardbg/40 backdrop-blur-sm border border-red-900/50 rounded-2xl p-8 mb-16 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 shadow-[0_0_30px_rgba(239,68,68,0.05)]">
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-3 border-b border-red-900/50 pb-3">
+                        <i class="fa-solid fa-server text-brand"></i> Especificaciones del Servidor
+                    </h3>
+                    <ul class="space-y-4 text-gray-300 font-medium">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-microchip text-brand w-5 text-center"></i> Procesador Ryzen 9 5900X</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-memory text-brand w-5 text-center"></i> Memoria RAM DDR5 4800MHz</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-hard-drive text-brand w-5 text-center"></i> Almacenamiento NVMe SSD Ilimitado</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-network-wired text-brand w-5 text-center"></i> Puerto de red de 1Gbps</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-shield-halved text-brand w-5 text-center"></i> Protección Anti-DDoS Avanzada</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-3 border-b border-red-900/50 pb-3">
+                        <i class="fa-solid fa-star text-brand"></i> Características del Host
+                    </h3>
+                    <ul class="space-y-4 text-gray-300 font-medium">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-gamepad text-brand w-5 text-center"></i> Panel de control intuitivo</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-database text-brand w-5 text-center"></i> Bases de datos MySQL ilimitadas</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-folder-tree text-brand w-5 text-center"></i> Acceso total por SFTP</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-users text-brand w-5 text-center"></i> Slots de jugadores sin límite</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-clock-rotate-left text-brand w-5 text-center"></i> Copias de seguridad manuales</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="mc-plans-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                </div>
+        </div>
+    </section>
+
+    <section id="bots" class="py-24 relative bg-cardbg/20 border-t border-red-900/30">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-orange-400 font-bold tracking-widest text-sm uppercase">🤖 Código Limpio • Entrega Rápida • Sin Bloqueos</span>
+                <h2 class="text-4xl font-bold mt-2">Bots de Discord en JS desde 0</h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Todos nuestros bots incluyen el código fuente editable y 7 días de hosting GRATIS en nuestros nodos para que lo pruebes sin compromiso.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-cardbg border border-orange-500/30 rounded-2xl p-8 card-hover relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-orange-500/10 rounded-bl-full -z-10"></div>
+                    <h3 class="text-2xl font-bold text-white flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-orange-500 shadow-[0_0_8px_#f97316]"></div> MiniBot</h3>
+                    <div class="text-4xl font-extrabold my-4">$3.59 <span class="text-base font-normal text-gray-400">USD</span></div>
+                    <ul class="space-y-4 mb-8 text-gray-300">
+                        <li><i class="fa-solid fa-check text-orange-400 w-5"></i> Hasta <strong>3 funciones</strong> a medida</li>
+                        <li><i class="fa-solid fa-check text-orange-400 w-5"></i> Configuración en tu servidor</li>
+                        <li><i class="fa-solid fa-check text-orange-400 w-5"></i> 1 revisión y cambio gratis</li>
+                        <li><i class="fa-solid fa-bolt text-yellow-400 w-5"></i> Entrega ultra rápida</li>
+                    </ul>
+                    <a href="https://discord.gg/tx2zQ4hpAn" target="_blank" class="w-full block text-center border border-gray-600 hover:bg-[#5865F2] hover:border-[#5865F2] text-white py-3 rounded-xl font-semibold transition">Comprar por Ticket</a>
+                </div>
+
+                <div class="bg-cardbg border border-brand/50 rounded-2xl p-8 card-hover transform md:-translate-y-4 shadow-[0_0_30px_rgba(239,68,68,0.15)] relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-brand/10 rounded-bl-full -z-10"></div>
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand text-xs font-bold px-4 py-1 rounded-b-lg text-white">MÁS POPULAR</div>
+                    <h3 class="text-2xl font-bold text-white flex items-center gap-2 mt-2"><div class="w-3 h-3 rounded-full bg-brand shadow-[0_0_8px_#ef4444]"></div> BasicBot</h3>
+                    <div class="text-4xl font-extrabold my-4">$6.99 <span class="text-base font-normal text-gray-400">USD</span></div>
+                    <ul class="space-y-4 mb-8 text-gray-300">
+                        <li><i class="fa-solid fa-check text-brand w-5"></i> Hasta <strong>6 funciones</strong> complejas</li>
+                        <li><i class="fa-solid fa-check text-brand w-5"></i> Setup completo y comandos slash</li>
+                        <li><i class="fa-solid fa-check text-brand w-5"></i> 1 revisión gratis post-entrega</li>
+                        <li><i class="fa-solid fa-clock text-orange-400 w-5"></i> Entrega en <strong>2 días</strong></li>
+                    </ul>
+                    <a href="https://discord.gg/tx2zQ4hpAn" target="_blank" class="w-full block text-center bg-brand hover:bg-brandHover text-white py-3 rounded-xl font-semibold transition shadow-lg shadow-brand/30">Comprar por Ticket</a>
+                </div>
+
+                <div class="bg-cardbg border border-yellow-500/30 rounded-2xl p-8 card-hover relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-yellow-500/10 rounded-bl-full -z-10"></div>
+                    <h3 class="text-2xl font-bold text-white flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-yellow-500 shadow-[0_0_8px_#eab308]"></div> AdvancedBot</h3>
+                    <div class="text-4xl font-extrabold my-4">$15.89 <span class="text-base font-normal text-gray-400">USD</span></div>
+                    <ul class="space-y-4 mb-8 text-gray-300">
+                        <li><i class="fa-solid fa-check text-yellow-400 w-5"></i> Hasta <strong>10 funciones avanzadas</strong></li>
+                        <li><i class="fa-solid fa-check text-yellow-400 w-5"></i> Integración con API o Base de Datos</li>
+                        <li><i class="fa-solid fa-check text-yellow-400 w-5"></i> 2 revisiones gratis post-entrega</li>
+                        <li><i class="fa-solid fa-rocket text-brand w-5"></i> Entrega en <strong>3 a 4 días</strong></li>
+                    </ul>
+                    <a href="https://discord.gg/tx2zQ4hpAn" target="_blank" class="w-full block text-center border border-gray-600 hover:bg-[#5865F2] hover:border-[#5865F2] text-white py-3 rounded-xl font-semibold transition">Comprar por Ticket</a>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-[#1a0808] rounded-2xl p-6 md:p-8 flex flex-col md:flex-row justify-between items-center border border-red-900/50 backdrop-blur-sm">
+                <div class="mb-6 md:mb-0">
+                    <h4 class="text-xl font-bold text-brand mb-4 flex items-center gap-2"><i class="fa-solid fa-layer-group"></i> Extras Opcionales</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><i class="fa-solid fa-plus text-gray-500 w-5"></i> Función extra personalizada → <strong class="text-white">$1.50 USD</strong></li>
+                        <li><i class="fa-solid fa-bolt text-yellow-400 w-5"></i> Entrega urgente (24h) → <strong class="text-white">+$3.00 USD</strong></li>
+                        <li><i class="fa-solid fa-server text-brand w-5"></i> Hosting 24/7 para el bot → <strong class="text-white">$3.00 USD / mes</strong></li>
+                    </ul>
+                </div>
+                <div class="bg-cardbg p-6 rounded-xl border border-brand/50 text-center shadow-[0_0_20px_rgba(239,68,68,0.1)]">
+                    <h4 class="font-bold text-lg mb-2 text-white">🎁 Soporte Incluido</h4>
+                    <p class="text-gray-400 text-sm mb-4 max-w-[250px]">Te ayudamos paso a paso a encender y configurar tu bot por primera vez.</p>
+                    <a href="https://discord.gg/tx2zQ4hpAn" target="_blank" class="bg-[#5865F2] hover:bg-[#4752C4] text-white px-6 py-2 rounded-lg font-bold transition inline-flex items-center shadow-lg shadow-[#5865F2]/20">
+                        <i class="fa-brands fa-discord mr-2"></i> Consultar por DM
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-darkbg py-10 border-t border-red-900/30 text-center">
+        <div class="flex items-center justify-center gap-2 mb-4 opacity-50 hover:opacity-100 transition">
+            <img src="logo.webp" alt="Logo" class="h-8 w-auto grayscale sepia-[.3] hue-rotate-[-30deg]">
+            <span class="font-bold tracking-wider text-white">SCYTHE HOSTING</span>
+        </div>
+        <p class="text-gray-500 text-sm">&copy; 2026 Scythe Hosting. Todos los derechos reservados.</p>
+    </footer>
+
+    <div id="paymentModal" class="fixed inset-0 z-[100] hidden items-center justify-center">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-md transition-opacity" onclick="closeModal()"></div>
+        <div class="relative bg-cardbg border border-brand/40 rounded-2xl w-11/12 max-w-lg p-8 shadow-[0_0_50px_rgba(0,0,0,0.5)] transition-all scale-95 opacity-0" id="modalContent">
+            
+            <button onclick="closeModal()" class="absolute top-5 right-5 text-gray-500 hover:text-white bg-red-900/30 hover:bg-red-800/50 w-8 h-8 rounded-full flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
+
+            <div class="text-center mb-8 mt-2">
+                <h3 class="text-2xl font-bold text-white mb-1">Comprar Plan <span id="modalPlanName" class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-orange-400"></span></h3>
+                <p class="text-2xl font-black text-white mb-2">Total: $<span id="modalPlanPrice" class="text-green-400"></span> USD</p>
+                <p class="text-gray-400 text-sm">Elige tu método de pago y envía el comprobante abriendo un ticket en nuestro Discord.</p>
+            </div>
+
+            <div class="space-y-4 mb-8">
+                <a id="paypalLink" href="#" target="_blank" class="group block w-full bg-[#002f87] hover:bg-[#003cba] border border-[#00457C] text-white rounded-xl p-4 flex items-center justify-between transition shadow-lg">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-white p-2 rounded-lg">
+                            <i class="fa-brands fa-paypal text-[#002f87] text-2xl"></i>
+                        </div>
+                        <div class="text-left">
+                            <p class="font-bold text-sm tracking-wide">Pagar con PayPal</p>
+                            <p class="text-blue-200 text-xs opacity-80 group-hover:opacity-100 transition">Envío directo y sin bugs</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                </a>
+
+                <div class="bg-darkbg/80 border border-red-900/50 rounded-xl p-4 flex items-center justify-between hover:border-brand/50 transition">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-white p-2 rounded-lg">
+                            <i class="fa-solid fa-handshake text-[#009EE3] text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-white text-sm">Mercado Pago <span class="text-gray-400 text-xs font-normal">(Argentina)</span></p>
+                            <p class="text-brand text-xs font-mono mt-0.5 bg-brand/10 px-2 py-0.5 rounded inline-block" id="mpAliasTxt"></p>
+                        </div>
+                    </div>
+                    <button onclick="copyToClipboard(config.pagos.mpAlias)" class="text-gray-400 hover:text-white bg-[#1a0808] p-2 rounded-lg transition" title="Copiar"><i class="fa-regular fa-copy"></i></button>
+                </div>
+
+                <div class="bg-darkbg/80 border border-red-900/50 rounded-xl p-4 flex items-center justify-between hover:border-brand/50 transition">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-white p-2 rounded-lg">
+                            <i class="fa-solid fa-credit-card text-[#FF5A00] text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-white text-sm">Naranja X</p>
+                            <p class="text-brand text-xs font-mono mt-0.5 bg-brand/10 px-2 py-0.5 rounded inline-block" id="nxAliasTxt"></p>
+                        </div>
+                    </div>
+                    <button onclick="copyToClipboard(config.pagos.naranjaAlias)" class="text-gray-400 hover:text-white bg-[#1a0808] p-2 rounded-lg transition" title="Copiar"><i class="fa-regular fa-copy"></i></button>
+                </div>
+            </div>
+
+            <a id="discordTicketBtn" href="#" target="_blank" class="w-full flex items-center justify-center gap-2 bg-[#5865F2] hover:bg-[#4752C4] text-white py-4 rounded-xl font-bold transition shadow-lg shadow-[#5865F2]/20">
+                <i class="fa-brands fa-discord text-xl"></i> Ya pagué, abrir Ticket
+            </a>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 left-1/2 z-[200] bg-cardbg border border-brand/50 text-white px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 toast-hidden">
+        <i class="fa-solid fa-circle-check text-green-400"></i>
+        <span id="toastMsg" class="font-medium text-sm">Copiado al portapapeles</span>
+    </div>
+
+    <script>
+        // Array de reseñas
+        const reviews = [
+            { name: "CHAKALON [ᗪᗴᐯ]", date: "07/02/2026", text: "Es demasiado bueno el hosting me ha servido mucho en mis proyectos." },
+            { name: "sDavidVox", date: "20/02/2026", text: "Es súper bueno, me sirvió bastante para mi network gracias a este hosting." },
+            { name: "iAimBxt_", date: "13/03/2026", text: "Muy buen host, aquí no conocen el lag el host va fluido y no tiene caídas." }
+        ];
+
+        // Fallback de planes por si config.js falla
+        const defaultPlans = [
+            { name: 'COAL', ram: '2GB', priceText: '$2.60', priceNum: 2.60, cores: '1', storage: '10', db: '1', ports: '1', backups: '1', sub: false },
+            { name: 'IRON', ram: '4GB', priceText: '$5.20', priceNum: 5.20, cores: '2', storage: '20', db: '2', ports: '2', backups: '2', sub: true },
+            { name: 'GOLD', ram: '8GB', priceText: '$10.40', priceNum: 10.40, cores: '3', storage: '40', db: '3', ports: '3', backups: '3', sub: true },
+            { name: 'NETHERITE', ram: '16GB', priceText: '$20.80', priceNum: 20.80, cores: '4', storage: '80', db: '5', ports: '4', backups: '4', sub: true }
+        ];
+        const planesActivos = typeof mcPlans !== 'undefined' ? mcPlans : defaultPlans;
+
+        // Cargar todo dinámicamente al iniciar
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // 1. Inyectar Reseñas
+            const reviewsContainer = document.getElementById('reviews-container');
+            let reviewsHTML = '';
+            for(let i=0; i<4; i++) {
+                reviews.forEach(review => {
+                    reviewsHTML += `
+                        <div class="w-80 md:w-[26rem] flex-none bg-cardbg/80 backdrop-blur-sm border border-red-900/50 p-6 rounded-2xl hover:border-brand/50 transition duration-300">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h4 class="font-bold text-lg text-white">${review.name}</h4>
+                                    <span class="text-xs text-gray-500 font-medium">${review.date}</span>
+                                </div>
+                                <div class="flex text-yellow-500 text-sm drop-shadow-[0_0_5px_rgba(234,179,8,0.5)]">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-gray-300 text-sm italic leading-relaxed">"${review.text}"</p>
+                        </div>
+                    `;
+                });
+            }
+            reviewsContainer.innerHTML = reviewsHTML;
+
+            // 2. Inyectar Planes de Minecraft
+            const mcContainer = document.getElementById('mc-plans-container');
+            mcContainer.innerHTML = planesActivos.map(plan => `
+                <div class="bg-cardbg border border-red-900/50 rounded-2xl p-6 card-hover flex flex-col relative overflow-hidden group">
+                    ${plan.name === 'NETHERITE' ? '<div class="absolute top-0 right-0 bg-brand text-xs font-bold px-4 py-1.5 rounded-bl-xl shadow-lg text-white">MÁXIMO PODER</div>' : ''}
+                    <h3 class="text-2xl font-bold text-white mb-1 group-hover:text-brand transition">${plan.name}</h3>
+                    <p class="text-gray-400 font-medium mb-4"><span class="text-brand font-bold">${plan.ram}</span> RAM</p>
+                    <div class="text-3xl font-extrabold mb-6 text-white">${plan.priceText} <span class="text-sm font-normal text-gray-500">USD/mes</span></div>
+                    <ul class="space-y-3 mb-8 flex-grow text-gray-300 text-sm">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-microchip text-brand/80 w-4"></i> ${plan.cores} vCores Ryzen 9</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-hard-drive text-brand/80 w-4"></i> ${plan.storage} GB Almacenamiento</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-database text-brand/80 w-4"></i> ${plan.db} Bases de Datos</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-network-wired text-brand/80 w-4"></i> ${plan.ports} Puertos</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-clock-rotate-left text-brand/80 w-4"></i> ${plan.backups} Backups</li>
+                        ${plan.sub ? '<li class="flex items-center gap-3"><i class="fa-solid fa-globe text-green-400 w-4"></i> Sub-dominio Gratis</li>' : '<li class="flex items-center gap-3 opacity-30"><i class="fa-solid fa-globe w-4"></i> Sub-dominio</li>'}
+                    </ul>
+                    <button onclick="openModal('${plan.name}', ${plan.priceNum})" class="w-full block text-center bg-[#1a0808] hover:bg-brand border border-red-900 hover:border-brand text-white py-3.5 rounded-xl font-semibold transition duration-300 shadow-md">
+                        <i class="fa-solid fa-cart-shopping mr-2"></i> Adquirir Plan
+                    </button>
+                </div>
+            `).join('');
+
+            // 3. Cargar datos del config en el Modal
+            if(typeof config !== 'undefined') {
+                document.getElementById('mpAliasTxt').innerText = config.pagos.mpAlias || 'Alias no configurado';
+                document.getElementById('nxAliasTxt').innerText = config.pagos.naranjaAlias || 'Alias no configurado';
+                document.getElementById('discordTicketBtn').href = config.enlaces.discord || '#';
+            }
+        });
+
+        const modal = document.getElementById('paymentModal');
+        const modalContent = document.getElementById('modalContent');
+        const toast = document.getElementById('toast');
+        let toastTimeout;
+
+        function openModal(planName, price) {
+            document.getElementById('modalPlanName').innerText = planName;
+            document.getElementById('modalPlanPrice').innerText = price.toFixed(2);
+            
+            // --- FIX DE PAYPAL.ME AQUÍ ---
+            // Usa el nombre de usuario directo de Paypal (ej: josecaminos)
+            const usuarioPaypal = (typeof config !== 'undefined' && config.pagos.paypalUser) ? config.pagos.paypalUser : 'tu_usuario';
+            
+            // Creamos el enlace infalible: paypal.me/usuario/precioUSD
+            const paypalUrl = `https://www.paypal.com/paypalme/${usuarioPaypal}/${price}USD`;
+            document.getElementById('paypalLink').href = paypalUrl;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => { 
+                modalContent.classList.remove('scale-95', 'opacity-0'); 
+                modalContent.classList.add('scale-100', 'opacity-100'); 
+            }, 10);
+        }
+
+        function closeModal() {
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => { 
+                modal.classList.add('hidden'); 
+                modal.classList.remove('flex'); 
+            }, 300);
+        }
+
+        function copyToClipboard(text) {
+            if(!text || text === 'Alias no configurado') return;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(`Alias copiado: ${text}`);
+            });
+        }
+
+        function showToast(msg) {
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('toast-hidden');
+            toast.classList.add('toast-visible');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('toast-visible');
+                toast.classList.add('toast-hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
